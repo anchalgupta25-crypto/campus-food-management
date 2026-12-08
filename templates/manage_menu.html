@@ -1,0 +1,88 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Manage Menu{% endblock %}
+
+{% block content %}
+
+<h1>Manage Weekly Menu</h1>
+
+<a href="{{ url_for('add_menu') }}" class="btn">
+    + Add New Food
+</a>
+
+<form method="GET" class="form-card">
+
+    <label>Select Week</label>
+
+    <!-- <input type="date" name="week" value="{{ selected }}"> -->
+    <input
+        type="date"
+        name="week"
+        value="{{ selected }}"
+        required
+    >
+
+    <button type="submit" class="btn">
+        Search
+    </button>
+
+</form>
+
+<div class="table-container">
+
+    <table>
+
+        <tr>
+            <th>Day</th>
+            <th>Meal</th>
+            <th>Food</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for item in menu_items %}
+
+        <tr>
+
+            <td>{{ item.day }}</td>
+            <td>{{ item.meal }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description }}</td>
+
+            <td>
+
+                <a href="{{ url_for('edit_menu', item_id=item.id) }}">
+                    Edit
+                </a>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('delete_menu', item_id=item.id) }}"
+                    onsubmit="return confirmDelete()"
+                >
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No menu items available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

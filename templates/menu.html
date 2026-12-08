@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Weekly Menu{% endblock %}
+
+{% block content %}
+
+<h1>Weekly Food Menu</h1>
+
+<form method="GET" class="form-card">
+
+    <label>Select Week</label>
+
+    <input
+        type="date"
+        name="week"
+        value="{{ week }}"
+    >
+
+    <button type="submit" class="btn">
+        View Menu
+    </button>
+
+</form>
+
+{% set days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+] %}
+
+{% set meals = [
+    "Breakfast",
+    "Lunch",
+    "Snacks",
+    "Dinner"
+] %}
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Day</th>
+                {% for meal in meals %}
+                    <th>{{ meal }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for day in days %}
+
+            <tr>
+
+                <td><strong>{{ day }}</strong></td>
+
+                {% for meal in meals %}
+
+                <td>
+
+                    {% set found = namespace(item=None) %}
+
+                    {% for item in menu_items %}
+                        {% if item.day == day and item.meal == meal %}
+                            {% set found.item = item %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if found.item %}
+                        <strong>{{ found.item.name }}</strong>
+
+                        {% if found.item.description %}
+                            <br>
+                            <small>{{ found.item.description }}</small>
+                        {% endif %}
+                    {% else %}
+                        <span>Not Added</span>
+                    {% endif %}
+
+                </td>
+
+                {% endfor %}
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

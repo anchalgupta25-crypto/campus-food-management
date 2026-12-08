@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Menu{% endblock %}
+
+{% block content %}
+
+<h1>Edit Food Menu</h1>
+
+<form method="POST" class="form-card">
+
+    <label>Week Starting</label>
+
+    <input
+        type="date"
+        name="week_start"
+        value="{{ item.week_start }}"
+        required
+    >
+
+    <label>Select Day</label>
+
+    <select name="day">
+
+        {% for day in [
+            "Monday", "Tuesday", "Wednesday",
+            "Thursday", "Friday", "Saturday", "Sunday"
+        ] %}
+
+        <option
+            value="{{ day }}"
+            {% if item.day == day %}selected{% endif %}
+        >
+            {{ day }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Select Meal</label>
+
+    <select name="meal">
+
+        {% for meal in ["Breakfast", "Lunch","snacks","Dinner"] %}
+
+        <option
+            value="{{ meal }}"
+            {% if item.meal == meal %}selected{% endif %}
+        >
+            {{ meal }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Food Name</label>
+
+    <input
+        type="text"
+        name="name"
+        value="{{ item.name }}"
+        required
+    >
+
+    <label>Description</label>
+
+    <textarea name="description">{{ item.description }}</textarea>
+
+    <button type="submit" class="btn">
+        Update Menu
+    </button>
+
+</form>
+
+{% endblock %}

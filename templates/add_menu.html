@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Add Menu{% endblock %}
+
+{% block content %}
+
+<h1>Add Weekly Food Menu</h1>
+
+<form method="POST" class="form-card">
+
+    <label>Week Starting (Monday)</label>
+
+    <!-- <input
+        type="date"
+        name="week_start"
+        value="{{ default_week }}"
+        required
+    > -->
+    <input
+    type="date"
+    name="week_start"
+    value="{{ default_week }}"
+    required
+    oninput="
+        const d = new Date(this.value + 'T00:00:00');
+        if (d.getDay() !== 1) {
+            alert('Please select Monday only!');
+            this.value = '';
+        }
+    "
+    >
+
+    <label>Select Day</label>
+
+    <select name="day">
+
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+
+    </select>
+
+    <label>Select Meal</label>
+
+    <select name="meal">
+
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Snacks</option>
+        <option>Dinner</option>
+
+    </select>
+
+    <label>Food Name</label>
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter food name"
+        required
+    >
+
+    <label>Description</label>
+
+    <textarea
+        name="description"
+        rows="3"
+        placeholder="Enter food details"
+    ></textarea>
+
+    <button type="submit" class="btn">
+        Save Menu
+    </button>
+
+</form>
+
+{% endblock %}

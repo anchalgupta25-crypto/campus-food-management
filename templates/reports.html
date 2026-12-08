@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Food Reports{% endblock %}
+
+{% block content %}
+
+<h1>Campus Food Reports</h1>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Feedback</h3>
+        <h2>{{ summary.total or 0 }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Rating</h3>
+
+        <h2>
+            {% if summary.average %}
+                {{ "%.1f"|format(summary.average) }}/5
+            {% else %}
+                No ratings
+            {% endif %}
+        </h2>
+    </div>
+
+    <div class="card">
+        <h3>Positive Ratings</h3>
+        <h2>{{ summary.positive or 0 }}</h2>
+    </div>
+
+</div>
+
+<a href="{{ url_for('export_csv') }}" class="btn">
+    Download Excel-Compatible CSV
+</a>
+
+<h2>Food-wise Report</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <tr>
+            <th>Food Name</th>
+            <th>Total Feedback</th>
+            <th>Average Rating</th>
+        </tr>
+
+        {% for item in by_food %}
+
+        <tr>
+            <td>{{ item.food_name }}</td>
+            <td>{{ item.total }}</td>
+            <td>{{ "%.1f"|format(item.average) }}/5</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="3">No feedback data available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<h2>Daily Report</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Total Feedback</th>
+            <th>Average Rating</th>
+        </tr>
+
+        {% for item in by_day %}
+
+        <tr>
+            <td>{{ item.meal_date }}</td>
+            <td>{{ item.total }}</td>
+            <td>{{ "%.1f"|format(item.average) }}/5</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="3">No daily report available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<h2>Student Suggestions</h2>
+
+{% for item in suggestions %}
+
+<div class="card">
+
+    <h3>{{ item.category }}</h3>
+
+    <p>{{ item.suggestion }}</p>
+
+    <small>{{ item.created_at }}</small>
+
+</div>
+
+{% else %}
+
+<p>No suggestions available.</p>
+
+{% endfor %}
+
+{% endblock %}

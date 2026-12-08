@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Food Suggestions{% endblock %}
+
+{% block content %}
+
+<h1>Food Suggestions</h1>
+
+<p>Tell us what food you want in the campus menu.</p>
+
+<form method="POST" class="form-card">
+
+    <label>Suggestion Category</label>
+
+    <select name="category">
+
+        <option>New Food</option>
+        <option>Menu Improvement</option>
+        <option>Food Quality</option>
+        <option>Other</option>
+
+    </select>
+
+    <label>Your Suggestion</label>
+
+    <textarea
+        name="suggestion"
+        rows="5"
+        placeholder="Write your suggestion here..."
+        required
+    ></textarea>
+
+    <button type="submit" class="btn">
+        Submit Suggestion
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+*.db
+*.sqlite
+*.sqlite3
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+instance/
+
+recovered.sql
+safe_recovered.sql

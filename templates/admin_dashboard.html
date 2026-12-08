@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Menu Items</h3>
+        <h2>{{ counts.menu }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Feedback</h3>
+        <h2>{{ counts.feedback }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Suggestions</h3>
+        <h2>{{ counts.suggestions }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Rating</h3>
+
+        <h2>
+            {% if average %}
+                {{ "%.1f"|format(average) }}/5
+            {% else %}
+                No ratings
+            {% endif %}
+        </h2>
+    </div>
+
+</div>
+
+<h2>Menu Management</h2>
+
+<div class="actions">
+
+    <a href="{{ url_for('add_menu') }}" class="btn">
+        Add New Menu
+    </a>
+
+    <a href="{{ url_for('manage_menu') }}" class="btn">
+        Manage Menu
+    </a>
+
+    <a href="{{ url_for('reports') }}" class="btn">
+        View Reports
+    </a>
+
+</div>
+
+{% if session.get("admin_role") == "main_admin" %}
+
+<h2>Admin Management</h2>
+
+<div class="actions">
+
+    <a href="{{ url_for('manage_admins') }}" class="btn">
+        Manage Admins
+    </a>
+
+</div>
+
+{% endif %}
+
+<h2>Recent Feedback</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Food</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in recent %}
+
+            <tr>
+                <td>{{ item.food_name }}</td>
+                <td>{{ item.rating }}/5</td>
+                <td>{{ item.comment }}</td>
+                <td>{{ item.meal_date }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">
+                    No feedback available.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

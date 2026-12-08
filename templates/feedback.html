@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Food Feedback{% endblock %}
+
+{% block content %}
+
+<h1>Give Your Food Feedback</h1>
+
+<form method="POST" class="form-card">
+
+    <label>Select Food</label>
+
+    <select name="food_name" required>
+
+        <option value="">Choose Food</option>
+
+        {% for food in foods %}
+
+            <option value="{{ food.name }}">
+                {{ food.name }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Meal Date</label>
+
+    <input
+        type="date"
+        name="meal_date"
+        value="{{ today }}"
+        required
+    >
+
+    <label>Food Rating</label>
+
+    <div class="rating">
+
+        {% for number in range(1, 6) %}
+
+        <label>
+            <input
+                type="radio"
+                name="rating"
+                value="{{ number }}"
+                required
+            >
+            {{ number }} ⭐
+        </label>
+
+        {% endfor %}
+
+    </div>
+
+    <label>Your Comments</label>
+
+    <textarea
+        name="comment"
+        rows="4"
+        placeholder="Write your feedback..."
+    ></textarea>
+
+    <button type="submit" class="btn">
+        Submit Feedback
+    </button>
+
+</form>
+
+{% endblock %}
